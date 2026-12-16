@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Chamado — Code Arena Suporte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="topo">
+            <div>
+                <h1>CODE ARENA — Chamados Técnicos</h1>
+                <p class="subtitulo">RF01: Cadastro de novo chamado (status inicial: Aberto)</p>
+            </div>
+            <div class="nav-botoes">
+                <a href="listar_chamados.php" class="btn btn-secundario">Ver Chamados</a>
+            </div>
+        </div>
+
+        <form action="salvar_chamado.php" method="POST" class="form-validar-chamado" novalidate>
+            <div class="campo">
+                <label for="solicitante">Nome do solicitante:</label>
+                <input type="text" name="solicitante" id="solicitante" maxlength="100" data-obrigatorio="true" required>
+            </div>
+
+            <div class="campo">
+                <label for="setor">Setor:</label>
+                <input type="text" name="setor" id="setor" maxlength="100" data-obrigatorio="true" required>
+            </div>
+
+            <div class="campo">
+                <label for="titulo-chamado">Título do chamado:</label>
+                <input type="text" name="titulo-chamado" id="titulo-chamado" maxlength="150" data-obrigatorio="true" required>
+            </div>
+
+            <div class="campo">
+                <label for="descricao">Descrição do problema:</label>
+                <textarea name="descricao" id="descricao" rows="4" data-obrigatorio="true" required></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="prioridade">Prioridade:</label>
+                <select name="prioridade" id="prioridade" data-obrigatorio="true" required>
+                    <option value="baixa">Baixa</option>
+                    <option value="media" selected>Média</option>
+                    <option value="alta">Alta</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="data-abertura">Data de abertura:</label>
+                <input type="date" name="data-abertura" id="data-abertura" data-obrigatorio="true" required>
+            </div>
+
+            <div class="nav-botoes">
+                <button type="submit" class="btn">Cadastrar Chamado</button>
+                <a href="listar_chamados.php" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="validacao.js"></script>
+</body>
+</html>
